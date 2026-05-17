@@ -1,0 +1,8 @@
+.DS_Store
+.deriveddata/
+.deriveddata-device/
+DerivedData/
+
+# Xcode user-specific data
+**/xcuserdata/
+**/*.xcuserstate

@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Xcode: Open Project",
+      "type": "shell",
+      "command": "open",
+      "args": [
+        "${workspaceFolder}/AISubtitleStudioSTT.xcodeproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Xcode: Build iPad Simulator",
+      "type": "shell",
+      "command": "xcodebuild",
+      "args": [
+        "-project",
+        "${workspaceFolder}/AISubtitleStudioSTT.xcodeproj",
+        "-scheme",
+        "AISubtitleStudioSTT",
+        "-derivedDataPath",
+        "${workspaceFolder}/.deriveddata",
+        "-destination",
+        "platform=iOS Simulator,name=iPad Air 11-inch (M4),OS=26.4.1",
+        "build"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Xcode: Run on iPad Simulator",
+      "type": "shell",
+      "command": "/bin/zsh",
+      "args": [
+        "-lc",
+        "set -euo pipefail; SIMULATOR_ID='7D0B504B-79C5-47AA-BD20-00E0CD68E5D9'; APP_PATH='${workspaceFolder}/.deriveddata/Build/Products/Debug-iphonesimulator/AISubtitleStudioSTT.app'; open -a Simulator; xcrun simctl boot \"$SIMULATOR_ID\" || true; xcrun simctl bootstatus \"$SIMULATOR_ID\" -b; xcrun simctl install \"$SIMULATOR_ID\" \"$APP_PATH\" || xcrun simctl install --upgrade \"$SIMULATOR_ID\" \"$APP_PATH\"; xcrun simctl launch \"$SIMULATOR_ID\" com.soseolgayumossi.AISubtitleStudioSTT"
+      ],
+      "dependsOn": "Xcode: Build iPad Simulator",
+      "problemMatcher": []
+    },
+    {
+      "label": "Xcode: Build for Connected iPad",
+      "type": "shell",
+      "command": "/bin/zsh",
+      "args": [
+        "${workspaceFolder}/scripts/run_connected_ipad.sh",
+        "--build-only"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Xcode: Run on Connected iPad",
+      "type": "shell",
+      "command": "/bin/zsh",
+      "args": [
+        "${workspaceFolder}/scripts/run_connected_ipad.sh"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
